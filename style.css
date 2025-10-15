@@ -1,0 +1,158 @@
+/* ===== Global Styles ===== */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+  color: #222;
+  scroll-behavior: smooth;
+}
+
+header {
+  background: linear-gradient(135deg, #004aad, #00b4db);
+  color: white;
+  padding: 20px 0;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+  background-color: #000;
+  overflow: hidden;
+}
+
+.navbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.navbar li {
+  margin: 0 15px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  padding: 14px 20px;
+  display: block;
+  transition: background-color 0.3s;
+}
+
+.navbar a:hover {
+  background-color: #00b4db;
+  border-radius: 5px;
+}
+
+/* ===== Mobile Menu ===== */
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media screen and (max-width: 768px) {
+  .navbar ul {
+    flex-direction: column;
+    display: none;
+    background-color: #000;
+    width: 100%;
+  }
+  .navbar ul.show {
+    display: block;
+  }
+  .menu-toggle {
+    display: block;
+    margin: 10px auto;
+  }
+}
+
+/* ===== Sections ===== */
+.section {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  margin: 30px auto;
+  padding: 20px;
+  width: 85%;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.section:hover {
+  transform: scale(1.01);
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== Images ===== */
+.image {
+  border: 5px solid #004aad;
+  border-radius: 100%;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  margin-top: 10px;
+}
+
+/* ===== Tables ===== */
+table {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+
+th {
+  background-color: #00b4db;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* ===== Back to Top Button ===== */
+#backToTop {
+  display: none;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 999;
+  background-color: #004aad;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  font-size: 20px;
+  transition: background 0.3s;
+}
+
+#backToTop:hover {
+  background-color: #0077b6;
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  background-color: #004aad;
+  color: white;
+  padding: 10px;
+  margin-top: 30px;
+}

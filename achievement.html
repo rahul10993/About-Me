@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achievements | Rahul Kumar</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #141e30, #243b55);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin: 30px 0;
+      font-size: 2.5rem;
+      color: #00e6ff;
+      text-shadow: 0 0 10px rgba(0, 230, 255, 0.6);
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      width: 90%;
+      max-width: 1000px;
+      margin-bottom: 60px;
+    }
+
+    /* Achievement Card */
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 15px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0, 230, 255, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 0 25px rgba(0, 230, 255, 0.4);
+    }
+
+    .card h2 {
+      color: #00e6ff;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #ddd;
+    }
+
+    /* Modal (popup) */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      z-index: 1000;
+    }
+
+    .modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 15px;
+      padding: 30px 40px;
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+      animation: pop 0.4s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-content h2 {
+      color: #00e6ff;
+      margin-bottom: 10px;
+    }
+
+    .modal-content p {
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    .close-btn {
+      margin-top: 20px;
+      background: #00e6ff;
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .close-btn:hover {
+      background: #00bcd4;
+    }
+
+    footer {
+      padding: 20px;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>🏆 My Achievements</h1>
+
+  <div class="grid">
+    <div class="card" data-title="GATE AIR 2996 (3rd Year)" data-text="Secured All India Rank 2996 in my 3rd year, managing both academics and preparation with strong consistency.">
+      🎓 <h2>GATE AIR 2996</h2>
+      <p>3rd Year Milestone</p>
+    </div>
+
+    <div class="card" data-title="Better Time Management" data-text="Improved focus and routine to balance coding, academics, and competitive exams efficiently.">
+      ⏰ <h2>Time Management</h2>
+      <p>Smart Work Over Hard Work</p>
+    </div>
+
+    <div class="card" data-title="GATE AIR 6 (2026)" data-text="Achieved top 10 All India Rank with conceptual mastery and smart study planning.">
+      🚀 <h2>GATE AIR 6</h2>
+      <p>Nationwide Topper</p>
+    </div>
+
+    <div class="card" data-title="IES Rank 10 (ECE - 2026)" data-text="Cracked the Indian Engineering Services exam with a prestigious rank of 10 in ECE.">
+      🏅 <h2>IES Rank 10</h2>
+      <p>Government Excellence</p>
+    </div>
+
+    <div class="card" data-title="IISc Bangalore - M.Tech in VLSI" data-text="Admitted to the Indian Institute of Science, Bangalore for M.Tech in VLSI Design — fulfilling a dream to pursue advanced research.">
+      🎓 <h2>IISc Bangalore</h2>
+      <p>M.Tech in VLSI</p>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <button class="close-btn" id="close-btn">Close</button>
+    </div>
+  </div>
+
+  <footer>© 2026 Rahul Kumar | Dream. Build. Achieve.</footer>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalText = document.getElementById('modal-text');
+    const closeBtn = document.getElementById('close-btn');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        modalTitle.textContent = card.dataset.title;
+        modalText.textContent = card.dataset.text;
+        modal.classList.add('active');
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('active');
+    });
+  </script>
+</body>
+</html>
